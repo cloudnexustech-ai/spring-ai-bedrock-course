@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: spring-ai-bedrock-ep01
+  ai:
+    bedrock:
+      aws:
+        region: ap-south-1                  # Mumbai
+        profile:
+          name: cloudnexus-demo             # AWS CLI profile; never put keys in this file
+      converse:
+        chat:
+          model: apac.amazon.nova-lite-v1:0 # APAC cross-region inference profile (required in ap-south-1)
+          temperature: 0.3
+          max-tokens: 500
