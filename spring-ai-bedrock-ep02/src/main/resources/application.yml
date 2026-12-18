@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: spring-ai-bedrock-ep02
+  ai:
+    bedrock:
+      aws:
+        region: ap-south-1                  # Mumbai
+        profile:
+          name: cloudnexus-demo             # AWS CLI profile; never put keys in this file
+      converse:
+        chat:
+          model: apac.amazon.nova-lite-v1:0 # Lesson 5: switch to apac.amazon.nova-micro-v1:0
+          temperature: 0.3
+          max-tokens: 500                   # caps output tokens, the expensive ones
+
+# Prices in USD per 1 million tokens for the model above.
+# US East on-demand list prices, December 2026. Check the Bedrock pricing page for your region.
+pricing:
+  input-per-million: 0.06                   # Nova Lite. Nova Micro: 0.035
+  output-per-million: 0.24                  # Nova Lite. Nova Micro: 0.14
