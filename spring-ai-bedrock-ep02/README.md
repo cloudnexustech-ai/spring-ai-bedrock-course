@@ -12,7 +12,7 @@ Part of the **Spring AI + Amazon Bedrock** course on [CloudNexusTech](https://ww
 
 ## What's new since Episode 1
 
-- `GET /chat/usage` returns a `ChatAnswer`: the answer, input tokens, output tokens and the cost in USD.
+- `GET /chat/usage` returns a `ChatAnswer`: the answer, input tokens, output tokens, the cost of this request in USD, and the cost of 1,000 such requests.
 - The model's prices live in `application.yml` under `pricing`, next to the model, so the cost always matches the model.
 - `/chat` and `/chat/stream` from Episode 1 still work.
 
@@ -43,6 +43,14 @@ Without the two Nova Micro lines, switching models gives `AccessDenied`. That is
 
 ## Run
 
+From the repository root:
+
+```powershell
+mvn -f spring-ai-bedrock-ep02/pom.xml spring-boot:run
+```
+
+Or, from this episode's folder:
+
 ```bash
 mvn spring-boot:run
 ```
@@ -57,7 +65,7 @@ curl -G localhost:8080/chat/usage --data-urlencode "message=What is a fixed depo
 Example response (your numbers will differ):
 
 ```json
-{ "answer": "A fixed deposit is…", "inputTokens": 142, "outputTokens": 96, "costUsd": 0.0000316 }
+{ "answer": "A fixed deposit is…", "inputTokens": 63, "outputTokens": 47, "costUsd": "0.00001506", "costPer1000RequestsUsd": "0.0151" }
 ```
 
 ## Compare models

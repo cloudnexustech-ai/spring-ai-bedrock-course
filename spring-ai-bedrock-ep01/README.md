@@ -40,6 +40,14 @@ aws configure --profile cloudnexus-demo
 
 ## Run
 
+From the repository root:
+
+```powershell
+mvn -f spring-ai-bedrock-ep01/pom.xml spring-boot:run
+```
+
+Or, from this episode's folder:
+
 ```bash
 mvn spring-boot:run
 ```

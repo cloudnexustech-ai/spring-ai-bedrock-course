@@ -10,8 +10,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import reactor.core.publisher.Flux;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
+
 @RestController
 class ChatController {
+
+    private static final BigDecimal MILLION = BigDecimal.valueOf(1_000_000);
+    private static final BigDecimal THOUSAND = BigDecimal.valueOf(1_000);
 
     private final ChatClient chatClient;
 
@@ -55,9 +61,12 @@ class ChatController {
         Usage usage = response.getMetadata().getUsage();
         int in = usage.getPromptTokens();
         int out = usage.getCompletionTokens();
-        double cost = (in * inPrice + out * outPrice) / 1e6;
-        return new ChatAnswer(
-                response.getResult().getOutput().getText(),
-                in, out, cost);
+        // cost = (input tokens x input price + output tokens x output price) / 1,000,000
+        BigDecimal cost = BigDecimal.valueOf(in * inPrice + out * outPrice)
+                .divide(MILLION, 8, RoundingMode.HALF_UP);
+        BigDecimal per1000 = cost.multiply(THOUSAND)
+                .setScale(4, RoundingMode.HALF_UP);
+        return new ChatAnswer(response.getResult().getOutput().getText(),
+                in, out, cost.toPlainString(), per1000.toPlainString());
     }
 }

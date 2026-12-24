@@ -13,6 +13,20 @@ The course builds AI applications the way Java teams ship them at work: Spring B
 
 Each episode lives in its own folder and has its own README with setup steps. Each episode is also tagged (for example `ep01-first-chat`), so the code always matches the video even as the course moves on.
 
+## Run an episode
+
+The repository root is not a Maven project. Run an episode by pointing Maven at that episode's `pom.xml`:
+
+```powershell
+# Episode 1
+mvn -f spring-ai-bedrock-ep01/pom.xml spring-boot:run
+
+# Episode 2
+mvn -f spring-ai-bedrock-ep02/pom.xml spring-boot:run
+```
+
+Alternatively, change into the episode folder first, then run `mvn spring-boot:run`.
+
 ## Stack
 
 - Java 21, Maven 3.9+
