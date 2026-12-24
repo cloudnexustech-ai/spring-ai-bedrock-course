@@ -1,0 +1,42 @@
+spring:
+  application:
+    name: spring-ai-bedrock-ep03
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ragdb
+    username: rag
+    password: rag                         # local Docker database only
+  ai:
+    bedrock:
+      aws:
+        region: ap-south-1                # Mumbai
+        profile:
+          name: cloudnexus-demo           # AWS CLI profile; never put keys in this file
+      converse:
+        chat:
+          model: apac.amazon.nova-lite-v1:0
+          temperature: 0.2
+          max-tokens: 500
+      titan:
+        embedding:
+          model: amazon.titan-embed-text-v2:0
+          input-type: text                # the default is IMAGE; text needs this
+    model:
+      embedding: bedrock-titan            # use Titan, not Cohere, for embeddings
+    vectorstore:
+      pgvector:
+        initialize-schema: true           # creates the vector_store table on first run
+        dimensions: 1024                  # Titan Text Embeddings V2 default size
+        distance-type: COSINE_DISTANCE
+        index-type: HNSW
+
+# RAG settings, tuned in Lesson 7
+rag:
+  chunk-size: 200                         # tokens per chunk
+  top-k: 4                                # how many chunks to send to the model
+  similarity-threshold: 0.35              # ignore chunks less similar than this
+
+# Prices in USD per 1 million tokens. US East on-demand list prices, December 2026.
+# Check the Bedrock pricing page for your region.
+pricing:
+  input-per-million: 0.06                 # Nova Lite
+  output-per-million: 0.24                # Nova Lite
